@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4a45b">
+<title>RightPaw · 冲煮计算器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#332519;background:#fbf6ed;font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1080px;margin:auto;padding:22px clamp(16px,4vw,52px) 52px}nav,.title,.dosebar,.cardhead,.row,.controls,.result{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{font:600 13px ui-monospace,monospace;border-bottom:1px solid #bfab96;padding-bottom:13px}a{color:#80401c;text-underline-offset:4px}.title{padding:26px 0 22px;align-items:baseline}.title h1{margin:0;font:normal clamp(44px,7vw,74px)/1 Georgia,serif;letter-spacing:-.06em}.title span{font-size:clamp(17px,3vw,25px);font-weight:600}.dosebar{background:#f3a361;border:1px solid #ac693a;padding:15px 19px;flex-wrap:wrap;margin-bottom:20px}.controls,.presets{display:flex;gap:6px;align-items:center;flex-wrap:wrap}button,select,input{font:inherit;color:inherit}button,select{background:#fff9ee;border:1px solid #bba28b;border-radius:4px;cursor:pointer;min-height:38px;padding:4px 10px}button[aria-pressed=true]{background:#39291f;color:#fff}input{width:62px;text-align:center;background:#fff9ee;border:1px solid #bba28b;border-radius:4px;height:38px}input::-webkit-inner-spin-button{appearance:none}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}article{border:1px solid #ccb9a6;background:#fffdf7;overflow:hidden;border-radius:5px}.cardhead{padding:20px 20px 12px;align-items:start}.en,small{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.1em;color:#855032}h2{margin:0;font-size:25px}.time{font:600 15px/1.5 ui-monospace,monospace;white-space:nowrap}.time small{display:block;text-align:right}.result{margin:0 20px;padding:12px 0;border-block:1px solid #d7bda4}.result strong{font:550 44px/1.2 Georgia,serif;color:#a24212;font-variant-numeric:tabular-nums}.result label{display:grid;font-size:12px;gap:3px}.steps{padding:0 20px}.row{align-items:start;border-bottom:1px dashed #d7c7b5;padding:13px 0}.row:last-child{border:0}.row p{margin:3px 0 0;color:#665343;font-size:13px}.weight{white-space:nowrap;text-align:right;font:600 17px/1.4 ui-monospace,monospace}.weight small{display:block;font-weight:400;letter-spacing:0}.spec{padding:14px 20px;background:#f8ecdc;font-size:13px}.spec p{margin:4px 0}.spec b{margin-right:8px}footer{margin-top:15px;color:#796556;font-size:12px}@media(max-width:760px){.cards{grid-template-columns:1fr}.title{padding:20px 0}.dosebar{gap:10px}.cardhead{padding-top:15px}}
+</style></head><body><main>
+<nav aria-label="计算器导航"><span>BREW / RightPaw</span><a href="https://felipe85082886-code.github.io/Brew/">One Half 计算器 ↗</a></nav>
+<header class="title"><h1>RightPaw</h1><span>冲煮计算器</span></header>
+<section class="dosebar" aria-label="粉量设置"><div class="controls"><label for="dose"><b>咖啡粉量</b></label><button id="minus" aria-label="减少半克">−</button><input id="dose" type="number" inputmode="decimal" value="15" min="5" max="50" step="0.1"><span>g</span><button id="plus" aria-label="增加半克">+</button></div><div id="presets" class="presets" aria-label="快捷粉量"></div></section>
+<div class="cards">
+<article><header class="cardhead"><div><span class="en">SWITCH / IMMERSION</span><h2>开关浸泡法</h2></div><div class="time"><small>总用时</small>2:30–3:00</div></header>
+<div class="result"><div>总注水量<br><strong id="switch-total"></strong> g</div><label>粉水比<select id="switch-ratio"><option value="17">1 ∶ 17</option><option value="17.5">1 ∶ 17.5</option><option value="18">1 ∶ 18</option></select></label></div>
+<div class="steps" id="switch-steps"></div>
+<div class="spec"><p><b>滤杯</b>Hario Switch / RF Switch</p><p><b>水温</b>水洗 93–98°C，非水洗 90–93°C</p><p><b>研磨</b>C40 18–20 格（杯测研磨度） · 缝纫机 Lu 11–12 格 · Lagom Mini 15.5–16 格</p><p><b>测试参考</b>水洗豆用 C40 18 格或 Lu 11 格。日晒、厌氧日晒豆用 C40 20 格或 Lu 11.5–12 格。</p></div></article>
+<article><header class="cardhead"><div><span class="en">POUR-OVER / PERCOLATION</span><h2>滴滤式冲煮</h2></div><div class="time"><small>总用时</small>2:05–2:30</div></header>
+<div class="result"><div>总注水量<br><strong id="drip-total"></strong> g</div><label>粉水比<select id="drip-ratio"><option value="16">1 ∶ 16</option><option value="16.5">1 ∶ 16.5</option><option value="17">1 ∶ 17</option></select></label></div>
+<div class="steps" id="drip-steps"></div><div class="spec"><p><b>滤杯</b>V60 / Hario 无限 / RF 滤杯 / Orea / Kono</p><p><b>水温</b>92–96°C　<b>用水</b>农夫或 TDS 约 50–80 ppm 的水</p><p><b>研磨</b>C40 22–24 格 · 缝纫机 Lu 12–13 格 · Lagom Mini2 16–18 格</p><p><b>调整</b>日晒、厌氧日晒豆可适当降低水温，研磨调粗 1–2 格。饮用时可按浓度喜好加水稀释。</p></div></article></div>
+<footer>秤上读数为累计注水量，全程无需归零。分段按原方 15 g 等比例换算，取整至克。提高粉水比时，额外水量计入最后一段。</footer></main>
+<script>
+const byId = id => document.getElementById(id);
+const doseInput = byId('dose');
+let dose = 15;
+function row(title, detail, cumulative, previous = 0) {
+  const weight = cumulative === undefined ? '' : '<div class="weight">至 '+cumulative+' g<small>本次 +'+(cumulative-previous)+' g</small></div>';
+  return '<div class="row"><div><b>'+title+'</b><p>'+detail+'</p></div>'+weight+'</div>';
+}
+function render() {
+  const scaled = grams => Math.round(grams * dose / 15);
+  const immersion = Math.round(dose * Number(byId('switch-ratio').value));
+  const drip = Math.round(dose * Number(byId('drip-ratio').value));
+  byId('switch-total').textContent = immersion;
+  byId('drip-total').textContent = drip;
+  byId('switch-steps').innerHTML = [
+    row('关阀 · 闷蒸','从首次注水开始计时，闷蒸 30 秒。',scaled(60)),
+    row('开阀 · 滴干','0:30 开阀，让闷蒸水全部滴完。'),
+    row('关阀 · 二次注水','滴干后关阀，注至目标总水量。',immersion,scaled(60)),
+    row('开阀 · 收尾','从冲煮开始计时，在 1:40–2:20 之间闻香决定开阀时点。总计 2:30–3:00 滴完。')
+  ].join('');
+  byId('drip-steps').innerHTML = [
+    row('第一段 · 闷蒸','润湿粉层，闷蒸 30 秒。',scaled(40)),
+    row('第二段 · 中心转绕圈','从中心注水，待粉层鼓包后小幅绕圈。',scaled(120),scaled(40)),
+    row('第二段续 · 中心小水流','接着回到中心，以小水流继续注水。',scaled(150),scaled(120)),
+    row('第三段 · 中心中水流','停 5–8 秒，再用中等水流从中心注至总量。',drip,scaled(150))
+  ].join('');
+  document.querySelectorAll('[data-dose]').forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.dose) === dose));
+}
+function setDose(value) {
+  dose = Math.max(5,Math.min(50,Math.round(value*10)/10));
+  doseInput.value = dose;
+  render();
+}
+for (const grams of [10,12,15,18,20]) {
+  const button = document.createElement('button');
+  button.textContent = grams+' g';
+  button.dataset.dose = grams;
+  button.onclick = () => setDose(grams);
+  byId('presets').append(button);
+}
+doseInput.oninput = () => {
+  if (doseInput.validity.valid && Number.isFinite(doseInput.valueAsNumber)) {
+    dose = doseInput.valueAsNumber;
+    render();
+  }
+};
+doseInput.onchange = () => setDose(Number.isFinite(doseInput.valueAsNumber) ? doseInput.valueAsNumber : dose);
+byId('minus').onclick = () => setDose(dose-0.5);
+byId('plus').onclick = () => setDose(dose+0.5);
+byId('switch-ratio').onchange = render;
+byId('drip-ratio').onchange = render;
+render();
+</script></body></html>
