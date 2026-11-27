@@ -1,71 +1,720 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4a45b">
-<title>RightPaw · 冲煮计算器</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#332519;background:#fbf6ed;font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1080px;margin:auto;padding:22px clamp(16px,4vw,52px) 52px}nav,.title,.dosebar,.cardhead,.row,.controls,.result{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{font:600 13px ui-monospace,monospace;border-bottom:1px solid #bfab96;padding-bottom:13px}a{color:#80401c;text-underline-offset:4px}.title{padding:26px 0 22px;align-items:baseline}.title h1{margin:0;font:normal clamp(44px,7vw,74px)/1 Georgia,serif;letter-spacing:-.06em}.title span{font-size:clamp(17px,3vw,25px);font-weight:600}.dosebar{background:#f3a361;border:1px solid #ac693a;padding:15px 19px;flex-wrap:wrap;margin-bottom:20px}.controls,.presets{display:flex;gap:6px;align-items:center;flex-wrap:wrap}button,select,input{font:inherit;color:inherit}button,select{background:#fff9ee;border:1px solid #bba28b;border-radius:4px;cursor:pointer;min-height:38px;padding:4px 10px}button[aria-pressed=true]{background:#39291f;color:#fff}input{width:62px;text-align:center;background:#fff9ee;border:1px solid #bba28b;border-radius:4px;height:38px}input::-webkit-inner-spin-button{appearance:none}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}article{border:1px solid #ccb9a6;background:#fffdf7;overflow:hidden;border-radius:5px}.cardhead{padding:20px 20px 12px;align-items:start}.en,small{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.1em;color:#855032}h2{margin:0;font-size:25px}.time{font:600 15px/1.5 ui-monospace,monospace;white-space:nowrap}.time small{display:block;text-align:right}.result{margin:0 20px;padding:12px 0;border-block:1px solid #d7bda4}.result strong{font:550 44px/1.2 Georgia,serif;color:#a24212;font-variant-numeric:tabular-nums}.result label{display:grid;font-size:12px;gap:3px}.steps{padding:0 20px}.row{align-items:start;border-bottom:1px dashed #d7c7b5;padding:13px 0}.row:last-child{border:0}.row p{margin:3px 0 0;color:#665343;font-size:13px}.weight{white-space:nowrap;text-align:right;font:600 17px/1.4 ui-monospace,monospace}.weight small{display:block;font-weight:400;letter-spacing:0}.spec{padding:14px 20px;background:#f8ecdc;font-size:13px}.spec p{margin:4px 0}.spec b{margin-right:8px}footer{margin-top:15px;color:#796556;font-size:12px}@media(max-width:760px){.cards{grid-template-columns:1fr}.title{padding:20px 0}.dosebar{gap:10px}.cardhead{padding-top:15px}}
-</style></head><body><main>
-<nav aria-label="计算器导航"><span>BREW / RightPaw</span><a href="https://felipe85082886-code.github.io/Brew/">One Half 计算器 ↗</a></nav>
-<header class="title"><h1>RightPaw</h1><span>冲煮计算器</span></header>
-<section class="dosebar" aria-label="粉量设置"><div class="controls"><label for="dose"><b>咖啡粉量</b></label><button id="minus" aria-label="减少半克">−</button><input id="dose" type="number" inputmode="decimal" value="15" min="5" max="50" step="0.1"><span>g</span><button id="plus" aria-label="增加半克">+</button></div><div id="presets" class="presets" aria-label="快捷粉量"></div></section>
-<div class="cards">
-<article><header class="cardhead"><div><span class="en">SWITCH / IMMERSION</span><h2>开关浸泡法</h2></div><div class="time"><small>总用时</small>2:30–3:00</div></header>
-<div class="result"><div>总注水量<br><strong id="switch-total"></strong> g</div><label>粉水比<select id="switch-ratio"><option value="17">1 ∶ 17</option><option value="17.5">1 ∶ 17.5</option><option value="18">1 ∶ 18</option></select></label></div>
-<div class="steps" id="switch-steps"></div>
-<div class="spec"><p><b>滤杯</b>Hario Switch / RF Switch</p><p><b>水温</b>水洗 93–98°C，非水洗 90–93°C</p><p><b>研磨</b>C40 18–20 格（杯测研磨度） · 缝纫机 Lu 11–12 格 · Lagom Mini 15.5–16 格</p><p><b>测试参考</b>水洗豆用 C40 18 格或 Lu 11 格。日晒、厌氧日晒豆用 C40 20 格或 Lu 11.5–12 格。</p></div></article>
-<article><header class="cardhead"><div><span class="en">POUR-OVER / PERCOLATION</span><h2>滴滤式冲煮</h2></div><div class="time"><small>总用时</small>2:05–2:30</div></header>
-<div class="result"><div>总注水量<br><strong id="drip-total"></strong> g</div><label>粉水比<select id="drip-ratio"><option value="16">1 ∶ 16</option><option value="16.5">1 ∶ 16.5</option><option value="17">1 ∶ 17</option></select></label></div>
-<div class="steps" id="drip-steps"></div><div class="spec"><p><b>滤杯</b>V60 / Hario 无限 / RF 滤杯 / Orea / Kono</p><p><b>水温</b>92–96°C　<b>用水</b>农夫或 TDS 约 50–80 ppm 的水</p><p><b>研磨</b>C40 22–24 格 · 缝纫机 Lu 12–13 格 · Lagom Mini2 16–18 格</p><p><b>调整</b>日晒、厌氧日晒豆可适当降低水温，研磨调粗 1–2 格。饮用时可按浓度喜好加水稀释。</p></div></article></div>
-<footer>秤上读数为累计注水量，全程无需归零。分段按原方 15 g 等比例换算，取整至克。提高粉水比时，额外水量计入最后一段。</footer></main>
-<script>
-const byId = id => document.getElementById(id);
-const doseInput = byId('dose');
-let dose = 15;
-function row(title, detail, cumulative, previous = 0) {
-  const weight = cumulative === undefined ? '' : '<div class="weight">至 '+cumulative+' g<small>本次 +'+(cumulative-previous)+' g</small></div>';
-  return '<div class="row"><div><b>'+title+'</b><p>'+detail+'</p></div>'+weight+'</div>';
-}
-function render() {
-  const scaled = grams => Math.round(grams * dose / 15);
-  const immersion = Math.round(dose * Number(byId('switch-ratio').value));
-  const drip = Math.round(dose * Number(byId('drip-ratio').value));
-  byId('switch-total').textContent = immersion;
-  byId('drip-total').textContent = drip;
-  byId('switch-steps').innerHTML = [
-    row('关阀 · 闷蒸','从首次注水开始计时，闷蒸 30 秒。',scaled(60)),
-    row('开阀 · 滴干','0:30 开阀，让闷蒸水全部滴完。'),
-    row('关阀 · 二次注水','滴干后关阀，注至目标总水量。',immersion,scaled(60)),
-    row('开阀 · 收尾','从冲煮开始计时，在 1:40–2:20 之间闻香决定开阀时点。总计 2:30–3:00 滴完。')
-  ].join('');
-  byId('drip-steps').innerHTML = [
-    row('第一段 · 闷蒸','润湿粉层，闷蒸 30 秒。',scaled(40)),
-    row('第二段 · 中心转绕圈','从中心注水，待粉层鼓包后小幅绕圈。',scaled(120),scaled(40)),
-    row('第二段续 · 中心小水流','接着回到中心，以小水流继续注水。',scaled(150),scaled(120)),
-    row('第三段 · 中心中水流','停 5–8 秒，再用中等水流从中心注至总量。',drip,scaled(150))
-  ].join('');
-  document.querySelectorAll('[data-dose]').forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.dose) === dose));
-}
-function setDose(value) {
-  dose = Math.max(5,Math.min(50,Math.round(value*10)/10));
-  doseInput.value = dose;
-  render();
-}
-for (const grams of [10,12,15,18,20]) {
-  const button = document.createElement('button');
-  button.textContent = grams+' g';
-  button.dataset.dose = grams;
-  button.onclick = () => setDose(grams);
-  byId('presets').append(button);
-}
-doseInput.oninput = () => {
-  if (doseInput.validity.valid && Number.isFinite(doseInput.valueAsNumber)) {
-    dose = doseInput.valueAsNumber;
-    render();
-  }
-};
-doseInput.onchange = () => setDose(Number.isFinite(doseInput.valueAsNumber) ? doseInput.valueAsNumber : dose);
-byId('minus').onclick = () => setDose(dose-0.5);
-byId('plus').onclick = () => setDose(dose+0.5);
-byId('switch-ratio').onchange = render;
-byId('drip-ratio').onchange = render;
-render();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RightPaw · 手冲冲煮计算器</title>
+
+  <!-- iOS Safari 添加到主屏幕：独立全屏 App 模式与状态栏适配 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="RP Brew" />
+  <meta name="theme-color" content="#F7DFC8" />
+
+  <!-- 动态生成的 Studio 风格桌面图标占位 -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="favicon-link" rel="icon" type="image/png" href="" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Hedvig Letters Serif, Inter, JetBrains Mono, Noto Serif SC, Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Hedvig Letters Serif"', '"Noto Serif SC"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            draftBg: '#F7DFC8',
+            draftSurface: '#FFF3E6',
+            ink: '#261C15',
+            muted: '#695244',
+            draftOrange: '#BF5417',
+            draftOrangeHover: '#A94712',
+          },
+          borderRadius: {
+            none: '0px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Studio / Field Office 冷灰蓝点阵制图纸底纹 */
+    body {
+      background-color: #F7DFC8;
+      color: #261C15;
+      background-image: radial-gradient(rgba(17, 24, 28, 0.16) 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-position: 0 0;
+      /* 适配 iPhone 灵动岛/刘海屏与底部 Home Indicator 安全区 */
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 禁用快速连点加减按钮时触发的 iOS 双击缩放 */
+    button, input {
+      touch-action: manipulation;
+    }
+
+    /* 去除数字输入框默认上下箭头 */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* 工程橙辅助基准线 */
+    .guide-orange-solid {
+      border-color: rgba(224, 109, 34, 0.55);
+    }
+    .guide-orange-dashed {
+      border-color: rgba(224, 109, 34, 0.45);
+    }
+
+    /* 聚焦态 */
+    .draft-focus:focus-visible {
+      outline: 1px solid #BF5417;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col pb-8 sm:pb-10 selection:bg-[#BF5417]/20 selection:text-ink">
+
+  <!-- 主制图画布容器 -->
+  <div class="relative w-full max-w-[1280px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8 flex-1 flex flex-col">
+
+    <!-- 左侧与右侧印刷套准十字准星 (Registration Marks，桌面端显示) -->
+    <div aria-hidden="true" class="hidden xl:flex fixed left-4 top-1/2 -translate-y-1/2 text-ink/45 pointer-events-none">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="10" cy="10" r="5" />
+        <line x1="10" y1="0" x2="10" y2="20" />
+        <line x1="0" y1="10" x2="20" y2="10" />
+      </svg>
+    </div>
+    <div aria-hidden="true" class="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 text-ink/45 pointer-events-none">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="10" cy="10" r="5" />
+        <line x1="10" y1="0" x2="10" y2="20" />
+        <line x1="0" y1="10" x2="20" y2="10" />
+      </svg>
+    </div>
+
+    <!-- 1. 顶部制图标题栏 (Studio Masthead) -->
+    <header class="relative pb-4 border-b border-ink">
+      <!-- 四角定位短线 -->
+      <span aria-hidden="true" class="hidden sm:block absolute -left-3 bottom-[-1px] w-2 h-px bg-ink/40"></span>
+      <span aria-hidden="true" class="hidden sm:block absolute -right-3 bottom-[-1px] w-2 h-px bg-ink/40"></span>
+
+      <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h1 class="font-serif text-2xl sm:text-3xl tracking-tight text-ink leading-none">
+            RightPaw
+          </h1>
+          <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            / FILTER BREW CALCULATOR
+          </span>
+        </div>
+        <div class="font-mono text-[11px] sm:text-xs text-muted tabular-nums tracking-tight">
+          Switch / Pour-over <span class="mx-1 text-ink/30">·</span> 水温 90–98°C <span class="mx-1 text-ink/30">·</span> C40 18–24格
+        </div>
+      </div>
+    <nav aria-label="其他冲煮计算器" class="mt-3 text-sm"><a href="./" style="color:#95400d;text-decoration:underline;text-underline-offset:3px">One Half 冲煮计算器 →</a></nav>
+    </header>
+
+    <!-- 2. 单一粉重输入控制台 (Drafting Control Bar) -->
+    <section
+      aria-label="粉重参数控制"
+      class="relative mt-5 bg-draftSurface/90 border border-ink px-4 sm:px-6 py-4"
+    >
+      <!-- 顶部与底部工程橙标尺装饰线 -->
+      <div aria-hidden="true" class="absolute inset-x-0 top-0 h-[2px] bg-draftOrange/80"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- 左侧：粉重输入与加减步进 -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <div>
+            <label for="dose-input" class="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              DOSE / 咖啡粉重
+            </label>
+            <span class="text-xs text-muted">输入粉重，同步换算两套方案</span>
+          </div>
+
+          <div class="flex items-stretch border border-ink bg-draftBg">
+            <button
+              id="dose-minus-btn"
+              type="button"
+              aria-label="减少 0.5 克"
+              class="draft-focus w-10 h-10 flex items-center justify-center font-mono text-base text-ink hover:bg-ink hover:text-draftSurface transition-colors border-r border-ink cursor-pointer select-none"
+            >
+              −
+            </button>
+            <div class="relative flex items-center px-3 bg-white/75">
+              <input
+                id="dose-input"
+                type="number"
+                min="5"
+                max="50"
+                step="0.5"
+                value="15"
+                inputmode="decimal"
+                aria-label="咖啡粉重（克）"
+                class="draft-focus w-16 text-center font-mono text-xl font-semibold text-ink bg-transparent tabular-nums focus:outline-none"
+              />
+              <span class="font-mono text-xs text-muted select-none">g</span>
+            </div>
+            <button
+              id="dose-plus-btn"
+              type="button"
+              aria-label="增加 0.5 克"
+              class="draft-focus w-10 h-10 flex items-center justify-center font-mono text-base text-ink hover:bg-ink hover:text-draftSurface transition-colors border-l border-ink cursor-pointer select-none"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <!-- 右侧：快捷粉重预设（含 10g / 12g / 15g / 18g / 20g） -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mr-1">
+            PRESETS
+          </span>
+
+          <button
+            type="button"
+            data-dose="10"
+            class="preset-btn draft-focus relative px-3.5 py-2 border border-ink bg-draftSurface text-ink hover:bg-ink/5 font-mono text-xs tabular-nums transition-colors cursor-pointer"
+          >
+            10g
+            <span aria-hidden="true" class="hidden absolute -top-1.5 -left-1.5 w-1.5 h-1.5 border-t border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -top-1.5 -right-1.5 w-1.5 h-1.5 border-t border-r border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -bottom-1.5 -left-1.5 w-1.5 h-1.5 border-b border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -bottom-1.5 -right-1.5 w-1.5 h-1.5 border-b border-r border-draftOrange pointer-events-none"></span>
+          </button>
+
+          <button
+            type="button"
+            data-dose="12"
+            class="preset-btn draft-focus relative px-3.5 py-2 border border-ink bg-draftSurface text-ink hover:bg-ink/5 font-mono text-xs tabular-nums transition-colors cursor-pointer"
+          >
+            12g
+            <span aria-hidden="true" class="hidden absolute -top-1.5 -left-1.5 w-1.5 h-1.5 border-t border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -top-1.5 -right-1.5 w-1.5 h-1.5 border-t border-r border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -bottom-1.5 -left-1.5 w-1.5 h-1.5 border-b border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -bottom-1.5 -right-1.5 w-1.5 h-1.5 border-b border-r border-draftOrange pointer-events-none"></span>
+          </button>
+
+          <button
+            type="button"
+            data-dose="15"
+            class="preset-btn draft-focus relative px-3.5 py-2 border border-ink bg-draftOrange text-white font-semibold font-mono text-xs tabular-nums transition-colors cursor-pointer"
+          >
+            15g
+            <span aria-hidden="true" class="absolute -top-1.5 -left-1.5 w-1.5 h-1.5 border-t border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="absolute -top-1.5 -right-1.5 w-1.5 h-1.5 border-t border-r border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="absolute -bottom-1.5 -left-1.5 w-1.5 h-1.5 border-b border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="absolute -bottom-1.5 -right-1.5 w-1.5 h-1.5 border-b border-r border-draftOrange pointer-events-none"></span>
+          </button>
+
+          <button
+            type="button"
+            data-dose="18"
+            class="preset-btn draft-focus relative px-3.5 py-2 border border-ink bg-draftSurface text-ink hover:bg-ink/5 font-mono text-xs tabular-nums transition-colors cursor-pointer"
+          >
+            18g
+            <span aria-hidden="true" class="hidden absolute -top-1.5 -left-1.5 w-1.5 h-1.5 border-t border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -top-1.5 -right-1.5 w-1.5 h-1.5 border-t border-r border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -bottom-1.5 -left-1.5 w-1.5 h-1.5 border-b border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -bottom-1.5 -right-1.5 w-1.5 h-1.5 border-b border-r border-draftOrange pointer-events-none"></span>
+          </button>
+
+          <button
+            type="button"
+            data-dose="20"
+            class="preset-btn draft-focus relative px-3.5 py-2 border border-ink bg-draftSurface text-ink hover:bg-ink/5 font-mono text-xs tabular-nums transition-colors cursor-pointer"
+          >
+            20g
+            <span aria-hidden="true" class="hidden absolute -top-1.5 -left-1.5 w-1.5 h-1.5 border-t border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -top-1.5 -right-1.5 w-1.5 h-1.5 border-t border-r border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -bottom-1.5 -left-1.5 w-1.5 h-1.5 border-b border-l border-draftOrange pointer-events-none"></span>
+            <span aria-hidden="true" class="hidden absolute -bottom-1.5 -right-1.5 w-1.5 h-1.5 border-b border-r border-draftOrange pointer-events-none"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 主体三列冲煮方案矩阵 (Three-Column Drafting Grid) -->
+    <main class="mt-5 border border-ink bg-draftSurface/90 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-ink flex-1">
+<article id="card-hybrid" class="p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <!-- 顶部编号 -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted tabular-nums">
+              01 / HYBRID SYSTEM
+            </span>
+          </div>
+
+          <!-- 标题与风味取向 -->
+          <h2 class="font-serif text-2xl sm:text-[26px] leading-tight text-ink tracking-tight">
+            开关滤杯 · 浸泡方案
+          </h2>
+          <p class="text-xs text-muted mt-1.5">
+            关阀浸泡与开阀滴滤 · <span class="font-mono text-[11px]">Hario Switch / RF Switch</span>
+          </p>
+
+          <!-- 核心参数指标条 -->
+          <div class="grid grid-cols-3 border-y border-ink mt-5 py-3 divide-x divide-[rgba(17,24,28,0.18)]">
+            <div class="pr-2">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">RATIO</div>
+              <div class="font-mono text-sm sm:text-base font-medium text-ink tabular-nums mt-1"><select class="draft-focus bg-transparent font-mono text-sm font-medium" id="hybrid-ratio" aria-label="浸泡粉水比"><option value="17">1 : 17</option><option value="17.5">1 : 17.5</option><option value="18">1 : 18</option></select></div>
+            </div>
+            <div class="px-3">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">TOTAL WATER</div>
+              <div class="font-mono text-xl sm:text-2xl font-semibold text-ink tabular-nums mt-0.5 leading-none">
+                <span id="hybrid-total">255</span><span class="text-xs font-normal text-muted ml-0.5">g</span>
+              </div>
+            </div>
+            <div class="pl-3">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">TARGET TIME</div>
+              <div class="font-mono text-xs sm:text-sm font-medium text-ink tabular-nums mt-1">2:30 – 3:00</div>
+            </div>
+          </div>
+
+          <!-- 水量占比可视化条 -->
+          <div class="mt-4">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">
+              <span>IMMERSION SPLIT</span>
+              <span id="hybrid-split-label" class="tabular-nums">47.6% / 52.4%</span>
+            </div>
+            <div class="h-2 w-full flex border border-ink bg-draftBg overflow-hidden">
+              <div id="hybrid-bar-1" class="h-full bg-draftOrange border-r border-ink" style="width: 47.62%;"></div>
+              <div id="hybrid-bar-2" class="h-full bg-ink" style="width: 52.38%;"></div>
+            </div>
+          </div>
+
+          <!-- 阀门步骤表 -->
+          <div class="mt-5">
+            <div class="grid grid-cols-[1fr_auto] items-center gap-2 pb-2 border-b guide-orange-solid font-mono text-[10px] uppercase tracking-wider text-muted">
+              <span>STEP · VALVE</span>
+              <span class="text-right">INCR. / SCALE</span>
+            </div>
+            <ol id="hybrid-steps" class="divide-y divide-[rgba(17,24,28,0.14)]">
+              <!-- JS 动态渲染 -->
+            </ol>
+          </div>
+<div class="mt-4 pt-2 border-t guide-orange-dashed border-dashed text-xs leading-relaxed text-muted"><p class="mt-1">水温 · 水洗 93–98°C，非水洗 90–93°C</p><p class="mt-1">研磨 · C40 18–20 格（杯测） / 缝纫机 Lu 11–12 格 / Lagom Mini 15.5–16 格</p><p class="mt-1">测试参考 · 水洗 C40 18 格、Lu 11 格。日晒及厌氧日晒 C40 20 格、Lu 11.5–12 格。</p></div>
+        </div>
+
+        <!-- 底部参考标注 -->
+        <div class="mt-6 pt-3 border-t border-dashed guide-orange-dashed flex items-center justify-between font-mono text-[11px] text-muted tabular-nums">
+          <span>REF 15g: 60 → 255g</span>
+          <span>2:30 – 3:00</span>
+        </div>
+      </article>
+<article id="card-conical" class="p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <!-- 顶部编号 -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted tabular-nums">
+              02 / POUR-OVER · FILTRATION
+            </span>
+          </div>
+
+          <!-- 标题与风味取向 -->
+          <h2 class="font-serif text-2xl sm:text-[26px] leading-tight text-ink tracking-tight">
+            手冲滤杯 · 滴滤方案
+          </h2>
+          <p class="text-xs text-muted mt-1.5">
+            中心注水与小幅绕圈 · <span class="font-mono text-[11px]">Three-Stage Pour</span>
+          </p>
+
+          <!-- 核心参数指标条 -->
+          <div class="grid grid-cols-3 border-y border-ink mt-5 py-3 divide-x divide-[rgba(17,24,28,0.18)]">
+            <div class="pr-2">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">RATIO</div>
+              <div class="font-mono text-sm sm:text-base font-medium text-ink tabular-nums mt-1"><select class="draft-focus bg-transparent font-mono text-sm font-medium" id="drip-ratio" aria-label="滴滤粉水比"><option value="16">1 : 16</option><option value="16.5">1 : 16.5</option><option value="17">1 : 17</option></select></div>
+            </div>
+            <div class="px-3">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">TOTAL WATER</div>
+              <div class="font-mono text-xl sm:text-2xl font-semibold text-ink tabular-nums mt-0.5 leading-none">
+                <span id="conical-total">240</span><span class="text-xs font-normal text-muted ml-0.5">g</span>
+              </div>
+            </div>
+            <div class="pl-3">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-muted">TARGET TIME</div>
+              <div class="font-mono text-xs sm:text-sm font-medium text-ink tabular-nums mt-1">2:05 – 2:30</div>
+            </div>
+          </div>
+
+          <!-- 水量占比可视化条 -->
+          <div class="mt-4">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">
+              <span>POUR DISTRIBUTION</span>
+              <span id="drip-split-label" class="tabular-nums">20% / 46.7% / 33.3%</span>
+            </div>
+            <div class="h-2 w-full flex border border-ink bg-draftBg overflow-hidden">
+              <div class="h-full bg-draftOrange border-r border-ink" id="drip-bar-1" style="width: 20%;"></div>
+              <div class="h-full bg-ink border-r border-ink" id="drip-bar-2" style="width: 46.67%;"></div>
+              <div class="h-full bg-muted/45" id="drip-bar-3" style="width: 33.33%;"></div>
+            </div>
+          </div>
+
+          <!-- 分段注水步骤表 -->
+          <div class="mt-5">
+            <div class="grid grid-cols-[26px_1fr_auto_auto] items-center gap-2 pb-2 border-b guide-orange-solid font-mono text-[10px] uppercase tracking-wider text-muted">
+              <span>#</span>
+              <span>STAGE</span>
+              <span class="text-right">INCR.</span>
+              <span class="text-right min-w-[66px]">SCALE</span>
+            </div>
+            <ol id="conical-steps" class="divide-y divide-[rgba(17,24,28,0.14)]">
+              <!-- JS 动态渲染 -->
+            </ol>
+          </div>
+<div class="mt-4 pt-2 border-t guide-orange-dashed border-dashed text-xs leading-relaxed text-muted"><p class="mt-1">滤杯 · V60 / Hario 无限 / RF / Orea / Kono</p><p class="mt-1">用水 · 92–96°C，农夫或 TDS 约 50–80 ppm 的水</p><p class="mt-1">研磨 · C40 22–24 格 / 缝纫机 Lu 12–13 格 / Lagom Mini2 16–18 格</p><p class="mt-1">调整 · 日晒及厌氧日晒可适当降温，研磨调粗 1–2 格。杯中浓度可按喜好加水稀释。</p></div>
+        </div>
+
+        <!-- 底部参考标注 -->
+        <div class="mt-6 pt-3 border-t border-dashed guide-orange-dashed flex items-center justify-between font-mono text-[11px] text-muted tabular-nums">
+          <span>REF 15g: 40 → 120 → 150 → 240g</span>
+          <span>2:05 – 2:30</span>
+        </div>
+      </article>
+</main>
+
+    <!-- 4. 极简制图页脚说明 (Minimal Drafting Sheet Footer) -->
+    <footer class="mt-5 pt-3 border-t border-[rgba(17,24,28,0.18)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+      <span>SHEET 02 / RIGHTPAW · OFFICIAL BREW SPECIFICATIONS</span>
+      <span class="tabular-nums">整数克显示 · 提高粉水比时，增加的水量计入末段</span>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * 全局状态与 DOM 引用缓存
+     */
+    const state = {
+      dose: 15,
+      minDose: 5,
+      maxDose: 50,
+      step: 0.5
+    };
+
+    let dom = {};
+
+    /**
+     * 通过 Canvas 动态绘制 180x180 Studio 制图风格 App 图标，
+     * 供 iOS Safari「添加到主屏幕」与浏览器标签页使用
+     */
+    function generateAppIcon() {
+      try {
+        const size = 180;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // 1. 冷灰蓝制图纸底色
+        ctx.fillStyle = '#F7DFC8';
+        ctx.fillRect(0, 0, size, size);
+
+        // 2. 点阵网格
+        ctx.fillStyle = 'rgba(17, 24, 28, 0.18)';
+        for (let x = 14; x < size; x += 16) {
+          for (let y = 14; y < size; y += 16) {
+            ctx.fillRect(x, y, 1.5, 1.5);
+          }
+        }
+
+        // 3. 顶部工程橙色带与内框线
+        ctx.fillStyle = '#BF5417';
+        ctx.fillRect(20, 20, size - 40, 8);
+
+        ctx.strokeStyle = '#261C15';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(20, 20, size - 40, size - 40);
+
+        // 4. 工程橙虚线基线
+        ctx.strokeStyle = 'rgba(224, 109, 34, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(20, 126);
+        ctx.lineTo(size - 20, 126);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 5. 主标识 "OH"（衬线风格）
+        ctx.fillStyle = '#261C15';
+        ctx.font = '600 62px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('RP', size / 2, 84);
+
+        // 6. 底部等宽副标 "BREW"
+        ctx.fillStyle = '#695244';
+        ctx.font = '600 15px Menlo, Monaco, monospace';
+        ctx.fillText('17 · 16', size / 2, 143);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const appleIcon = document.getElementById('apple-touch-icon');
+        const favicon = document.getElementById('favicon-link');
+        if (appleIcon) appleIcon.setAttribute('href', dataUrl);
+        if (favicon) favicon.setAttribute('href', dataUrl);
+      } catch (err) {
+        console.warn('生成桌面图标失败:', err);
+      }
+    }
+
+    /**
+     * 将粉重限制在合理范围内，并保留最多一位小数
+     */
+    function clampDose(value) {
+      const clamped = Math.min(state.maxDose, Math.max(state.minDose, value));
+      return Math.round(clamped * 10) / 10;
+    }
+
+    /**
+     * 同步快捷粉重预设按钮的激活态与四角裁切标记
+     */
+    function updatePresetButtons() {
+      if (!dom.presetBtns) return;
+
+      dom.presetBtns.forEach((btn) => {
+        const presetValue = parseFloat(btn.dataset.dose);
+        const isActive = Math.abs(presetValue - state.dose) < 0.001;
+        const marks = btn.querySelectorAll('span[aria-hidden="true"]');
+
+        if (isActive) {
+          btn.classList.remove('bg-draftSurface', 'text-ink', 'hover:bg-ink/5');
+          btn.classList.add('bg-draftOrange', 'text-white', 'font-semibold');
+          marks.forEach((m) => m.classList.remove('hidden'));
+        } else {
+          btn.classList.remove('bg-draftOrange', 'text-white', 'font-semibold');
+          btn.classList.add('bg-draftSurface', 'text-ink', 'hover:bg-ink/5');
+          marks.forEach((m) => m.classList.add('hidden'));
+        }
+      });
+    }
+
+    /**
+     * 渲染滴滤类（锥形 / 平底）分段注水列表
+     */
+    function renderFiltrationSteps(container, steps) {
+      if (!container) return;
+
+      container.innerHTML = steps
+        .map(
+          (step, idx) => `
+          <li class="grid grid-cols-[26px_1fr_auto_auto] items-center gap-2 py-2.5">
+            <span class="font-mono text-xs text-muted tabular-nums">0${idx + 1}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-medium text-ink">${step.label}</div>
+              <div class="font-mono text-[10px] text-muted">${step.sub}</div>
+            </div>
+            <span class="font-mono text-xs text-muted tabular-nums text-right">+${step.incr}g</span>
+            <span class="font-mono text-sm font-semibold text-ink tabular-nums text-right min-w-[66px]">至 ${step.cum}g</span>
+          </li>
+        `
+        )
+        .join('');
+    }
+
+    /**
+     * 渲染混合浸泡系统（阀门开关）步骤列表
+     */
+    function renderHybridSteps(container, steps) {
+      if (!container) return;
+
+      container.innerHTML = steps
+        .map((step) => {
+          const isClosed = step.valve === 'CLOSE';
+          const badgeClass = isClosed
+            ? 'bg-draftOrange text-white border border-ink'
+            : 'bg-draftBg text-ink border border-ink';
+          const badgeText = isClosed ? '关阀' : '开阀';
+
+          const rightHtml = step.isPour
+            ? `
+              <div class="text-right">
+                <div class="font-mono text-sm font-semibold text-ink tabular-nums">至 ${step.cum}g</div>
+                <div class="font-mono text-[11px] text-muted tabular-nums">+${step.incr}g</div>
+              </div>
+            `
+            : `
+              <div class="text-right">
+                <div class="font-mono text-xs font-medium text-ink">${step.actionTitle}</div>
+                <div class="font-mono text-[10px] text-muted">${step.actionSub}</div>
+              </div>
+            `;
+
+          return `
+            <li class="grid grid-cols-[1fr_auto] items-center gap-3 py-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="inline-flex items-center justify-center px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider shrink-0 mt-0.5 ${badgeClass}">
+                  ${badgeText}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm font-medium text-ink">${step.label}</div>
+                  <div class="font-mono text-[10px] text-muted tabular-nums">${step.timeNote}</div>
+                </div>
+              </div>
+              ${rightHtml}
+            </li>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * 按当前粉重实时计算并渲染两套冲煮方案
+     * 所有克重采用整数取整，且分段增量之和严格等于总水量
+     */
+    function renderRecipes() {
+      const dose = state.dose;
+
+      const scaled = value => Math.round(value * dose / 15);
+      const total = id => Math.round(dose * Number(document.getElementById(id).value));
+      const immersion = total('hybrid-ratio');
+      const bloom = scaled(60);
+      dom.hybridTotal.textContent = immersion;
+      renderHybridSteps(dom.hybridSteps, [
+        { valve: 'CLOSE', label: '首次注水 · 闷蒸', timeNote: '0:00 – 0:30 · 闷蒸 30 秒', isPour: true, incr: bloom, cum: bloom },
+        { valve: 'OPEN', label: '开阀放水滴滤', timeNote: '0:30 起 · 待闷蒸水滴完', actionTitle: '不注水', actionSub: 'DRAIN' },
+        { valve: 'CLOSE', label: '二次注水并浸泡', timeNote: '滴完后关阀，注至总水量', isPour: true, incr: immersion - bloom, cum: immersion },
+        { valve: 'OPEN', label: '闻香开阀 · 完成滴滤', timeNote: '从首次注水计时，1:40 – 2:20 闻香决定开阀时点', actionTitle: '收尾流干', actionSub: '2:30 – 3:00' }
+      ]);
+      const drip = total('drip-ratio');
+      dom.conicalTotal.textContent = drip;
+      const first = scaled(40), circle = scaled(120), second = scaled(150);
+      renderFiltrationSteps(dom.conicalSteps, [
+        { label: '第一段 · 闷蒸', sub: '润湿粉层，闷蒸 30 秒', incr: first, cum: first },
+        { label: '第二段 · 中心转绕圈', sub: '中心注水，粉层鼓包后小幅绕圈', incr: circle-first, cum: circle },
+        { label: '第二段续 · 中心小水流', sub: '回到中心，连续注水', incr: second-circle, cum: second },
+        { label: '第三段 · 收尾注水', sub: '间隔 5–8 秒，中心中水流注至总量', incr: drip-second, cum: drip }
+      ]);
+      for (const [key, amounts, water] of [
+        ['hybrid',[bloom,immersion-bloom],immersion],
+        ['drip',[first,second-first,drip-second],drip]
+      ]) {
+        const shares = amounts.map(amount => 100 * amount / water);
+        document.getElementById(key+'-split-label').textContent = shares.map(n=>n.toFixed(1)+'%').join(' / ');
+        shares.forEach((n,i)=>document.getElementById(key+'-bar-'+(i+1)).style.width=n+'%');
+      }
+      updatePresetButtons();
+    }
+
+    /**
+     * 更新粉重并刷新界面
+     */
+    function setDose(newDose, syncInput = true) {
+      state.dose = clampDose(newDose);
+      if (syncInput && dom.doseInput) {
+        dom.doseInput.value = state.dose;
+      }
+      renderRecipes();
+    }
+
+    /**
+     * 绑定输入框、加减按钮与快捷预设事件
+     */
+    function bindEvents() {
+      if (dom.doseMinusBtn) {
+        dom.doseMinusBtn.addEventListener('click', () => {
+          setDose(state.dose - state.step);
+        });
+      }
+
+      if (dom.dosePlusBtn) {
+        dom.dosePlusBtn.addEventListener('click', () => {
+          setDose(state.dose + state.step);
+        });
+      }
+
+      if (dom.doseInput) {
+        // 输入过程中允许自由编辑，若数值合法则实时更新结果
+        dom.doseInput.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!Number.isNaN(val) && val > 0) {
+            state.dose = clampDose(val);
+            renderRecipes();
+          }
+        });
+
+        // 失焦或确认时规范化显示数值
+        dom.doseInput.addEventListener('change', (e) => {
+          const val = parseFloat(e.target.value);
+          setDose(Number.isNaN(val) ? 15 : val, true);
+        });
+      }
+
+      if (dom.presetBtns) {
+        dom.presetBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const presetVal = parseFloat(btn.dataset.dose);
+            if (!Number.isNaN(presetVal)) {
+              setDose(presetVal, true);
+            }
+          });
+        });
+      }
+    }
+
+    /**
+     * 初始化入口
+     */
+    function init() {
+      try {
+        generateAppIcon();
+
+        dom = {
+          doseInput: document.getElementById('dose-input'),
+          doseMinusBtn: document.getElementById('dose-minus-btn'),
+          dosePlusBtn: document.getElementById('dose-plus-btn'),
+          presetBtns: document.querySelectorAll('.preset-btn'),
+
+          conicalTotal: document.getElementById('conical-total'),
+          conicalSteps: document.getElementById('conical-steps'),
+
+
+          hybridTotal: document.getElementById('hybrid-total'),
+          hybridSteps: document.getElementById('hybrid-steps'),
+          hybridSplitLabel: document.getElementById('hybrid-split-label'),
+          hybridBar1: document.getElementById('hybrid-bar-1'),
+          hybridBar2: document.getElementById('hybrid-bar-2')
+        };
+
+        document.querySelectorAll("select").forEach(select => select.addEventListener("change", renderRecipes));
+        bindEvents();
+        renderRecipes();
+      } catch (err) {
+        console.error('初始化冲煮计算器失败:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
