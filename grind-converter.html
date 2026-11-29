@@ -1,5 +1,38 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6"><title>Grind Index — 研磨度换算</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23d93228%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2223%22%20fill%3D%22none%22%20stroke%3D%22%23faf9f6%22%20stroke-width%3D%224%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23faf9f6%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M32%2011%2042%2024%22%20transform%3D%22rotate%280%2032%2032%29%22%2F%3E%3Cpath%20d%3D%22M32%2011%2042%2024%22%20transform%3D%22rotate%2860%2032%2032%29%22%2F%3E%3Cpath%20d%3D%22M32%2011%2042%2024%22%20transform%3D%22rotate%28120%2032%2032%29%22%2F%3E%3Cpath%20d%3D%22M32%2011%2042%2024%22%20transform%3D%22rotate%28180%2032%2032%29%22%2F%3E%3Cpath%20d%3D%22M32%2011%2042%2024%22%20transform%3D%22rotate%28240%2032%2032%29%22%2F%3E%3Cpath%20d%3D%22M32%2011%2042%2024%22%20transform%3D%22rotate%28300%2032%2032%29%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%227%22%20fill%3D%22%23faf9f6%22%2F%3E%3C%2Fsvg%3E">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6"><title>Grind Index — 研磨度换算</title>
+<!-- Same self-contained Canvas icon approach as Brew/index.html -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Grind Index">
+<link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="">
+<link id="favicon-link" rel="icon" type="image/png" href="">
+<script>
+(function generateAppIcon() {
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 180;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(180 / 64, 180 / 64);
+    ctx.fillStyle = '#d93228';
+    ctx.fillRect(0, 0, 64, 64);
+    ctx.strokeStyle = '#faf9f6';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(32, 32, 23, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 5;
+    for (let i = 0; i < 6; i++) {
+      ctx.save(); ctx.translate(32, 32); ctx.rotate(i * Math.PI / 3);
+      ctx.beginPath(); ctx.moveTo(0, -21); ctx.lineTo(10, -8); ctx.stroke(); ctx.restore();
+    }
+    ctx.fillStyle = '#faf9f6';
+    ctx.beginPath(); ctx.arc(32, 32, 7, 0, Math.PI * 2); ctx.fill();
+    const dataUrl = canvas.toDataURL('image/png');
+    document.getElementById('apple-touch-icon').href = dataUrl;
+    document.getElementById('favicon-link').href = dataUrl;
+  } catch (err) { console.warn('生成桌面图标失败:', err); }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--paper:#f8f7f3;--ink:#131722;--ink2:#343942;--muted:#636875;--rule:#d5d4ce;--blue:#2639b7;--red:#d73529;--white:#faf9f6;--paper:oklch(97.5% .005 90);--ink:oklch(19% .022 266);--ink2:oklch(31% .02 266);--muted:oklch(47% .016 266);--rule:oklch(87.5% .008 90);--blue:oklch(44% .2 266);--red:oklch(57% .215 29);--white:oklch(97.5% .005 90);--display:'Radio Canada Big','Arial','PingFang SC','Microsoft YaHei',sans-serif;--body:'Radio Canada','Arial','PingFang SC','Microsoft YaHei',sans-serif;--gutter:clamp(20px,4.45vw,64px);--gap:clamp(16px,2.2vw,32px)}
